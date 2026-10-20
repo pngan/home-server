@@ -67,30 +67,30 @@ services:
       - 8.8.8.8     # Google
       - 1.1.1.1     # Cloudflare
 
-
-  ##############################################################################
-  # ipmon server
-  # Monitors external ip address and updates DNS A record redirect if changed
-  # Requires the DNS A Record site name to be specified in the environment 
-  # variable DNSARECORD. Easiet way is to use a .env file with an entry, e.g.
-  # DNSARECORD=example.com
-  ipmon:
-    container_name: ipmon
-    image: pngan/ipmon:latest
-    environment:
-      DNSARECORD: ${DNSARECORD}
-    restart: unless-stopped
-    volumes:
-      - 'ipmon:/ipmon'
-    networks:
-      - home-server-network
-    logging: *default-logging
-    command: "dotnet NetCore.Docker.dll"
-    secrets:
-      - ovh.conf
-    dns:
-      - 8.8.8.8     # Google
-      - 1.1.1.1     # Cloudflare
+# Don't need to run this any more because the functionality has been replaced by cloudflare tunnel
+  # ##############################################################################
+  # # ipmon server
+  # # Monitors external ip address and updates DNS A record redirect if changed
+  # # Requires the DNS A Record site name to be specified in the environment 
+  # # variable DNSARECORD. Easiet way is to use a .env file with an entry, e.g.
+  # # DNSARECORD=example.com
+  # ipmon:
+  #   container_name: ipmon
+  #   image: pngan/ipmon:latest
+  #   environment:
+  #     DNSARECORD: ${DNSARECORD}
+  #   restart: unless-stopped
+  #   volumes:
+  #     - 'ipmon:/ipmon'
+  #   networks:
+  #     - home-server-network
+  #   logging: *default-logging
+  #   command: "dotnet NetCore.Docker.dll"
+  #   secrets:
+  #     - ovh.conf
+  #   dns:
+  #     - 8.8.8.8     # Google
+  #     - 1.1.1.1     # Cloudflare
 
 
   ##############################################################################
