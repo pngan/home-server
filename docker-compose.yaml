@@ -25,6 +25,12 @@ volumes:
       type: nfs
       o: "addr=192.168.1.2,rw,nolock,hard,nointr,rsize=32768,wsize=32768"
       device: ":/volume1/nganfamily_immich"
+  trilium_nfs_data:
+    driver: local
+    driver_opts:
+      type: nfs
+      o: "addr=192.168.1.2,rw,nolock,hard,nointr,rsize=32768,wsize=32768"
+      device: ":/volume1/nganfamily_notes"
 
 secrets:
   ovh.conf:
@@ -581,6 +587,22 @@ services:
       - immich_postgres
       - immich-machine-learning
     restart: always
+    networks:
+      - home-server-network
+    logging: *default-logging
+
+  ##############################################################################
+  # Trilium Notes
+  trilium:
+    container_name: trilium
+    image: triliumnext/trilium:latest
+    restart: unless-stopped
+    environment:
+      TRILIUM_GENERAL_NOAUTHENTICATION: "false"
+      TRILIUM_NETWORK_TRUSTEDREVERSEPROXY: "172.21.0.0/16"
+    volumes:
+      - trilium_nfs_data:/home/node/trilium-data
+      - /etc/localtime:/etc/localtime:ro
     networks:
       - home-server-network
     logging: *default-logging
