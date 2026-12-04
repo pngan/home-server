@@ -55,9 +55,14 @@ services:
   ##############################################################################
   # caddy - reverse proxy
   caddy:
-    image: caddy:2.10.2
+    build:
+      context: ./caddy
+      dockerfile: Dockerfile
+    image: caddy-cloudflare:2.10.2
     restart: unless-stopped
     container_name: caddy
+    environment:
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN}
     logging: *default-logging
     ports:
       - 80:80

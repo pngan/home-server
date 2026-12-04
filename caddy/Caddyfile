@@ -51,6 +51,9 @@ message.nganfamily.com {
 # --- Immich for photos ---
 
 photos.nganfamily.com {
+    tls {
+        dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+    }
     request_body {
         max_size 10GB
     }
