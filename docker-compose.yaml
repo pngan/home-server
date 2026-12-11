@@ -199,6 +199,7 @@ services:
 
   keycloak_postgres: 
     image: postgres:16.2 # Upgrading this requires deleting postgres_data, which will mean setting up keycloak from scratch
+    restart: unless-stopped
     volumes:
       - ./postgres_data:/var/lib/postgresql/data
     environment:
